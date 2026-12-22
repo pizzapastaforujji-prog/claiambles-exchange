@@ -164,7 +164,7 @@ export function ExchangeProvider({ children }: { children: React.ReactNode }) {
           email: profile.email,
           password: storedPassword,
           credit_score: profile.credit_score ?? 50,
-          points: profile.points ?? 20,
+          points: profile.points ?? 0,
           preferred_currency: profile.preferred_currency || "USD",
           joined: profile.created_at ? profile.created_at.slice(0, 10) : todayISO(),
           role: profile.role || "user",
@@ -233,7 +233,7 @@ export function ExchangeProvider({ children }: { children: React.ReactNode }) {
       email: clean,
       password: password,
       credit_score: 50,
-      points: 20,
+      points: 0,
       preferred_currency: "USD",
       joined: todayISO(),
       role: "user",
@@ -245,7 +245,7 @@ export function ExchangeProvider({ children }: { children: React.ReactNode }) {
           email: clean,
           password_hash: password,
           credit_score: 50,
-          points: 20,
+          points: 0,
           preferred_currency: "USD",
           role: "user",
         });
@@ -261,7 +261,7 @@ export function ExchangeProvider({ children }: { children: React.ReactNode }) {
 
     setSessionEmail(clean);
     localStorage.setItem(SESSION_KEY, clean);
-    flash("Account created! +20 welcome bonus points added.");
+    flash("Account created! Upload a promo to earn your first points.");
     return { success: true };
   };
 
