@@ -62,7 +62,7 @@ export async function loadExchangeState(): Promise<ExchangeState> {
             email: p.email,
             password: p.password_hash || p.password,
             credit_score: p.credit_score ?? 50,
-            points: p.points ?? 20,
+            points: p.points ?? 0,
             preferred_currency: p.preferred_currency || "USD",
             joined: p.created_at ? p.created_at.slice(0, 10) : todayISO(),
             role: p.email === "ujjwalsha2009@gmail.com" ? "admin" : (p.role || "user"),
