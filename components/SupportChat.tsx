@@ -24,6 +24,74 @@ const QUICK_PROMPTS = [
   "What if a coupon doesn't work?",
 ];
 
+/**
+ * Renders lightweight inline markdown (**bold**, *italic*, `code`, and leading * / - bullets)
+ * as React elements so asterisks never appear as raw characters.
+ */
+function renderInlineMarkdown(text: string, keyPrefix: string): React.ReactNode[] {
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g;
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let tokenIdx = 0;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const token = match[0];
+    const key = `${keyPrefix}-${tokenIdx++}`;
+    if (token.startsWith("**") && token.endsWith("**")) {
+      parts.push(<strong key={key} style={{ fontWeight: 700 }}>{token.slice(2, -2)}</strong>);
+    } else if (token.startsWith("*") && token.endsWith("*")) {
+      parts.push(<em key={key} style={{ fontStyle: "italic" }}>{token.slice(1, -1)}</em>);
+    } else if (token.startsWith("`") && token.endsWith("`")) {
+      parts.push(
+        <code
+          key={key}
+          style={{
+            fontFamily: "var(--font-mono, monospace)",
+            fontSize: "0.9em",
+            background: "rgba(0,0,0,0.06)",
+            padding: "1px 5px",
+            borderRadius: 4,
+          }}
+        >
+          {token.slice(1, -1)}
+        </code>
+      );
+    }
+    lastIndex = match.index + token.length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
+function renderFormattedMessage(content: string): React.ReactNode {
+  const lines = content.split("\n");
+  return lines.map((line, idx) => {
+    const bulletMatch = line.match(/^\s*[-*]\s+(.*)$/);
+    const lineContent = bulletMatch ? (
+      <>
+        <span style={{ marginRight: 6, color: "var(--brand)", fontWeight: 700 }}>•</span>
+        {renderInlineMarkdown(bulletMatch[1], `l${idx}`)}
+      </>
+    ) : (
+      renderInlineMarkdown(line, `l${idx}`)
+    );
+
+    return (
+      <React.Fragment key={`line-${idx}`}>
+        {lineContent}
+        {idx < lines.length - 1 && <br />}
+      </React.Fragment>
+    );
+  });
+}
+
 export default function SupportChat() {
   const { currentUser, sessionEmail } = useExchange();
   const [isOpen, setIsOpen] = useState(false);
@@ -506,7 +574,7 @@ export default function SupportChat() {
                       wordBreak: "break-word",
                     }}
                   >
-                    {m.content}
+                    {isBot ? renderFormattedMessage(m.content) : m.content}
                   </div>
                 </div>
               );
