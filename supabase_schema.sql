@@ -32,7 +32,7 @@ CREATE TABLE public.profiles (
     password_hash TEXT NOT NULL DEFAULT '',         -- Plain-text for this demo (hash in production)
     credit_score INTEGER NOT NULL DEFAULT 50
         CHECK (credit_score >= 0 AND credit_score <= 100),
-    points INTEGER NOT NULL DEFAULT 20
+    points INTEGER NOT NULL DEFAULT 0
         CHECK (points >= 0),
     preferred_currency TEXT NOT NULL DEFAULT 'USD',
     role TEXT NOT NULL DEFAULT 'user'
