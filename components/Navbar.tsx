@@ -355,7 +355,7 @@ export default function Navbar() {
               <p style={{ fontSize: 13, color: "var(--ink-muted)", lineHeight: 1.4 }}>
                 {authMode === "login"
                   ? "Access your points wallet, uploaded vouchers, and active deals."
-                  : "Join the community and get +20 welcome bonus points with a credit score of 50."}
+                  : "Join the community, start with a credit score of 50, and earn points by passing unused promos."}
               </p>
             </div>
 
